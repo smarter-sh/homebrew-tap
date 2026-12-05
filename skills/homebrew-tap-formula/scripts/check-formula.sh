@@ -17,7 +17,8 @@ url=$(sed -nE 's/^[[:space:]]*url "([^"]+)".*/\1/p' "${formula}" | head -1)
 sha=$(sed -nE 's/^[[:space:]]*sha256 "([0-9a-f]{64})".*/\1/p' "${formula}" | head -1)
 bin=$(sed -nE 's/^[[:space:]]*bin\.install "([^"]+)" => "smarter".*/\1/p' "${formula}" | head -1)
 
-fail() {
+fail()
+{
   echo "FAIL: $*" >&2
   exit 1
 }
@@ -39,15 +40,15 @@ echo "url:         ${url}"
 echo "sha256:      ${sha}"
 echo "bin.install: ${bin}"
 
-[[ "${tag_version}" = "${file_version}" ]] || fail "tag v${tag_version} and file name ${file_name} disagree"
-[[ "${bin}" = "${file_name}" ]] || fail "bin.install ${bin} doesn't match the downloaded file ${file_name}"
+[[ "${tag_version}" == "${file_version}" ]] || fail "tag v${tag_version} and file name ${file_name} disagree"
+[[ "${bin}" == "${file_name}" ]] || fail "bin.install ${bin} doesn't match the downloaded file ${file_name}"
 echo "ok: url tag, file name and bin.install agree on ${tag_version}"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 curl -fsSL -o "${tmp}/${file_name}" "${url}" || fail "could not download ${url}"
 actual=$(shasum -a 256 "${tmp}/${file_name}" | cut -d ' ' -f 1)
-[[ "${actual}" = "${sha}" ]] || fail "sha256 mismatch: formula has ${sha}, file is ${actual}"
+[[ "${actual}" == "${sha}" ]] || fail "sha256 mismatch: formula has ${sha}, file is ${actual}"
 echo "ok: sha256 matches the release asset"
 
 ruby -c "${formula}" >/dev/null || fail "ruby -c"
@@ -68,7 +69,7 @@ cli_version_file="../smarter-cli/VERSION"
 if [[ -f "${cli_version_file}" ]]
 then
   cli_version=$(tr -d '[:space:]' <"${cli_version_file}")
-  if [[ "${cli_version}" = "${tag_version}" ]]
+  if [[ "${cli_version}" == "${tag_version}" ]]
   then
     echo "ok: formula matches ../smarter-cli/VERSION (${cli_version})"
   else
