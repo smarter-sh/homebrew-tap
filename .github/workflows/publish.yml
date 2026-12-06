@@ -54,7 +54,7 @@ jobs:
         run: brew pr-pull --debug --tap="$GITHUB_REPOSITORY" "$PULL_REQUEST"
 
       - name: Push commits
-        uses: Homebrew/actions/git-try-push@55301c8cac0982bc2fbeb71275fa0b71b963bdb1 # main
+        uses: Homebrew/actions/git-try-push@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # main
         with:
           token: ${{ github.token }}
           branch: main
