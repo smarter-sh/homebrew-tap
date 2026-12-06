@@ -45,7 +45,7 @@ jobs:
         uses: Homebrew/actions/setup-homebrew@55301c8cac0982bc2fbeb71275fa0b71b963bdb1 # main
 
       - name: Set up git
-        uses: Homebrew/actions/git-user-config@55301c8cac0982bc2fbeb71275fa0b71b963bdb1 # main
+        uses: Homebrew/actions/git-user-config@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # main
 
       - name: Pull bottles
         env:
