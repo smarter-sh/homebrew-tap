@@ -29,5 +29,5 @@ updates:
       - "python"
       - "automated pr"
     schedule:
-      interval: "monthly"
+      interval: "semiannually"
     target-branch: "main"
